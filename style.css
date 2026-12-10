@@ -1,8 +1,8 @@
 /* Crochetbysofi — style.css (agente css) · CS-C1 + CS-C2
    Mobile-first. Breakpoints: 480 · 768 · 1024 · 1280.
-   Orden: 1 tokens · 2 base · 3 layout · 4 botones · 5 header/logo · 6 menú móvil · 7 hero
-          8 colecciones · 9 sobre · 10 subpágina proceso · 11 galería · 12 personalizados
-          (13 contacto retirado, CS-C4) 14 footer · 15 FAB · 16 placeholders · 17 reveal · 18 reduced-motion */
+   Orden: 1 tokens · 2 base · 3 layout · 4 botones · 5 header/logo · 6 menú móvil · 7 carta sellada
+          (8 colecciones retirado, CS-C5) 9 sobre · 10 subpágina proceso · 11 galería · 12 personalizados
+          13 catálogo · 14 footer · 15 FAB · 16 placeholders · 17 reveal · 18 reduced-motion */
 
 /* ===== 1. TOKENS ===== */
 :root {
@@ -341,58 +341,282 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .menu-panel__contact { margin-top: auto; padding-top: var(--space-lg); display: grid; gap: var(--space-sm); justify-items: stretch; text-align: center; }
 .menu-panel__social { color: var(--color-text-soft); text-decoration: none; padding: 0.4rem; }
 
-/* ===== 7. HERO ===== */
-.hero {
-  padding-block: var(--space-lg) var(--space-xl);
-  background:
-    radial-gradient(60% 50% at 85% 10%, var(--color-lavender-100) 0%, transparent 70%),
-    radial-gradient(50% 40% at 5% 95%, var(--color-terracotta-soft) 0%, transparent 70%),
-    var(--color-cream);
-}
-.hero__inner { display: grid; gap: var(--space-lg); align-items: center; }
-.hero__content { text-align: center; }
+/* ===== 7. CARTA SELLADA (CS-C5) =====
+   Por defecto (sin JS) y con .carta--rejilla: título + rejilla.
+   Sobre y pantallas completas solo bajo .carta--lista:not(.carta--rejilla). */
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); } /* lo usa proceso.html */
 
-.hero__title { display: grid; gap: var(--space-xs); justify-items: center; font-weight: 400; margin-bottom: var(--space-sm); }
-.hero__brand {
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: var(--text-hero);
-  line-height: 0.95;
-  color: var(--color-violet);
+.carta {
+  --carta-bg: var(--color-cream); /* mismo blanco que la cabecera */
+  --carta-papel: #F0E3C8;
+  --carta-papel-sombra: #DED0B2;
+  --carta-dorso: #C3B397;
+  --carta-lacre: #6F6AA8;
+  --carta-punto: #C9C6BE;
+  --carta-alto: calc(100vh - var(--header-h));
+  position: relative;
+  background: var(--carta-bg);
+}
+@supports (height: 100svh) {
+  .carta { --carta-alto: calc(100svh - var(--header-h)); }
+}
+
+.carta-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
-.hero__brand .logo__crochet, .hero__brand .logo__by { color: var(--color-violet); }
-.hero__brand .logo__by { font-size: 0.6em; margin-inline: 0.1em; }
-.hero__brand .logo__sofi { color: var(--color-terracotta); }
-.hero__tagline { font-family: var(--font-script); font-size: var(--text-xl); font-weight: 600; color: var(--color-violet-ink); }
 
-.hero__lead { max-width: 30rem; margin: 0 auto var(--space-md); color: var(--color-text-soft); }
-.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
+/* Controles */
+.carta-controles {
+  display: none;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--gutter) 0;
+}
+.carta--lista .carta-controles { display: flex; }
+.carta-btn {
+  min-height: 44px;
+  padding: 0.35rem 1rem;
+  font-size: var(--text-sm);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  transition: transform 0.25s var(--ease);
+}
+.carta-btn:hover { transform: translateY(-2px); }
 
-@media (min-width: 768px) {
-  .hero { padding-block: var(--space-xl); }
-  .hero__inner { grid-template-columns: 1.05fr 1fr; gap: var(--space-xl); }
-  .hero__content { text-align: left; }
-  .hero__title { justify-items: start; }
-  .hero__lead { margin-inline: 0; }
-  .hero__actions { justify-content: flex-start; }
+/* Título */
+.carta-intro { padding: var(--space-lg) var(--gutter) 0; text-align: center; }
+.carta-titulo { display: grid; gap: 0.25rem; font-weight: 400; }
+.carta-titulo__marca {
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: var(--text-2xl);
+  line-height: 1.05;
+  color: var(--color-violet-ink);
+}
+.carta-titulo__lema { font-size: var(--text-base); color: var(--color-text-soft); }
+
+.carta-sobre, .carta-pista { display: none; }
+
+/* Rejilla (vista base) */
+.carta-categorias {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-sm);
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--gutter) var(--space-xl);
+}
+.carta-enlace { display: block; text-decoration: none; text-align: center; }
+.carta-foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-inline: auto;
+  border: 6px solid var(--color-surface);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s var(--ease);
+}
+.carta-enlace:hover .carta-foto { transform: translateY(-4px); }
+.carta-texto { margin-top: var(--space-sm); }
+.carta-nombre { font-family: var(--font-script); font-weight: 700; font-size: 1.75rem; line-height: 1.15; color: var(--color-violet-ink); }
+.carta-desc { font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-soft); }
+.carta-ir { display: inline-block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-terracotta-deep); border-bottom: 1.5px solid currentColor; }
+
+@media (min-width: 480px) { .carta-categorias { gap: var(--space-lg) var(--space-md); } }
+@media (min-width: 1024px) { .carta-categorias { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Scroll: snap solo con la carta activa; bloqueo mientras se abre el sobre */
+html:has(.carta--lista:not(.carta--rejilla)) { scroll-snap-type: y proximity; scroll-padding-top: var(--header-h); }
+html.carta-bloqueo { overflow: hidden; }
+
+/* ----- Intro con sobre ----- */
+.carta--lista:not(.carta--rejilla) .carta-controles { position: absolute; top: 0; right: 0; z-index: 20; }
+
+.carta--lista:not(.carta--rejilla) .carta-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--carta-alto);
+  padding-block: 4rem 5.5rem; /* arriba: controles · abajo: deja libre el FAB */
+  overflow: hidden;
+  scroll-snap-align: start;
 }
 
-/* ===== 8. COLECCIONES ===== */
-.colecciones { background: var(--color-surface); }
+.carta--lista:not(.carta--rejilla) .carta-sobre {
+  --carta-w: min(440px, 82vw, 52vh);
+  display: block;
+  position: relative;
+  flex: none;
+  width: var(--carta-w);
+  height: calc(var(--carta-w) * 0.6635);
+  /* hueco para el abanico (arriba) y el desplazamiento del sobre al abrir (abajo) */
+  margin-block: calc(var(--carta-w) * 0.28) calc(var(--carta-w) * 0.18);
+  perspective: 1600px;
+  transform: translateY(-6%);
+  transition: transform 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta-sobre:focus-visible { outline-offset: 8px; }
+.carta-dorso, .carta-frente { position: absolute; inset: 0; }
+.carta-dorso { background: var(--carta-dorso); box-shadow: 0 24px 40px -18px rgba(74, 60, 34, 0.33); }
+.carta-frente { z-index: 3; }
+.carta-frente > svg, .carta-solapa > svg, .carta-lacre > svg { width: 100%; height: 100%; overflow: visible; }
 
-.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
-.product-card { background: var(--color-cream); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
-.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.product-card__link { display: block; height: 100%; text-decoration: none; }
-.product-card__body { padding: var(--space-sm) var(--space-sm) var(--space-md); text-align: center; }
-.product-card__title { font-family: var(--font-script); font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--color-violet-ink); }
-.product-card__desc { margin-top: 0.25rem; font-size: var(--text-sm); color: var(--color-text-soft); line-height: 1.45; }
-.product-card__price { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-text-soft); }
-.price { color: var(--color-terracotta-deep); font-size: var(--text-lg); }
+.carta-solapa {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 61.6%;
+  z-index: 5;
+  transform-origin: 50% 0;
+  transition: transform 0.6s 0.18s cubic-bezier(0.6, 0, 0.3, 1), z-index 0s 0.47s;
+}
+.carta-solapa > svg polygon { fill: var(--carta-papel); transition: fill 0s 0.47s; }
 
-@media (min-width: 480px) { .product-grid { gap: var(--space-md); } }
-@media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Lacre partido en dos mitades: la de arriba se va con la solapa */
+.carta-lacre {
+  position: absolute;
+  left: 42.05%;
+  width: 15.9%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  z-index: 6;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.4, 1), opacity 0.3s, scale 0.15s;
+}
+.carta-lacre--arriba {
+  top: 92.6%;
+  clip-path: polygon(0 0, 100% 0, 100% 51%, 66% 45%, 54% 57%, 41% 46%, 27% 56%, 0 50%);
+  transition: opacity 0s 0.47s, scale 0.15s;
+}
+.carta-lacre--abajo {
+  top: 57%;
+  clip-path: polygon(0 50%, 27% 56%, 41% 46%, 54% 57%, 66% 45%, 100% 51%, 100% 100%, 0 100%);
+}
+.carta-sobre:active .carta-lacre { scale: 0.95; }
+
+.carta-polaroid {
+  position: absolute;
+  left: 32%;
+  top: 8%;
+  width: 36%;
+  aspect-ratio: 4 / 5;
+  z-index: 2;
+  padding: 1.6% 1.6% 4%;
+  background: var(--color-surface);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.4);
+  transition: transform 0.7s var(--d) cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.carta-polaroid img { width: 100%; height: 100%; object-fit: cover; }
+/* --k: posición en el abanico · --lejos: valor absoluto de --k · --d: retardo */
+.carta-polaroid[data-carta-i="0"] { --k: -1.5; --lejos: 1.5; --d: 0.60s; }
+.carta-polaroid[data-carta-i="1"] { --k: -0.5; --lejos: 0.5; --d: 0.69s; }
+.carta-polaroid[data-carta-i="2"] { --k: 0.5;  --lejos: 0.5; --d: 0.78s; }
+.carta-polaroid[data-carta-i="3"] { --k: 1.5;  --lejos: 1.5; --d: 0.87s; }
+
+.carta--lista:not(.carta--rejilla) .carta-pista {
+  display: block;
+  min-height: 3.3em;
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+/* Abierto */
+.carta--abierta:not(.carta--rejilla) .carta-sobre { transform: translateY(24%); }
+.carta--abierta .carta-solapa { transform: rotateX(180deg); z-index: 1; pointer-events: none; }
+.carta--abierta .carta-solapa > svg polygon { fill: var(--carta-papel-sombra); }
+.carta--abierta .carta-frente { pointer-events: none; }
+.carta--abierta .carta-lacre--arriba { opacity: 0; }
+.carta--abierta .carta-lacre--abajo { transform: translateY(9%) rotate(4deg); pointer-events: none; }
+.carta--abierta .carta-polaroid {
+  transform: translate(calc(var(--k) * 58%), calc(-96% + var(--lejos) * 9%)) rotate(calc(var(--k) * 8deg));
+}
+
+/* ----- Una categoría por pantalla ----- */
+.carta--lista:not(.carta--rejilla) .carta-categorias { display: block; max-width: none; padding: 0; }
+.carta--lista:not(.carta--rejilla) .carta-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--carta-alto);
+  padding: var(--space-md) var(--gutter) 5.5rem;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.carta--lista:not(.carta--rejilla) .carta-enlace { width: 100%; }
+.carta--lista:not(.carta--rejilla) .carta-foto {
+  /* 4:5 limitada por ancho y por el alto que queda tras el texto */
+  width: min(100%, 26rem, calc((var(--carta-alto) - 15rem) * 0.8));
+  min-width: 11rem;
+  border-width: 10px;
+}
+.carta--lista:not(.carta--rejilla) .carta-nombre { font-size: var(--text-xl); }
+.carta--lista:not(.carta--rejilla) .carta-desc { font-size: var(--text-base); }
+.carta--lista:not(.carta--rejilla) .carta-figura {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.5s var(--ease), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.carta--lista:not(.carta--rejilla) .carta-slide.is-in .carta-figura,
+.carta--lista:not(.carta--rejilla) .carta-enlace:focus-visible .carta-figura { opacity: 1; transform: none; }
+
+/* Indicador "n de 4": abajo en móvil (centrado, sin chocar con el FAB), lateral desde 768px */
+.carta-posicion {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.6rem, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 0.35rem 0.8rem;
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--color-text-soft);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), visibility 0.25s;
+}
+.carta--lista.carta--viendo:not(.carta--rejilla) .carta-posicion { opacity: 1; visibility: visible; }
+.carta-punto { width: 7px; height: 7px; border-radius: var(--radius-pill); background: var(--carta-punto); }
+.carta-punto.is-on { width: 20px; background: var(--carta-lacre); }
+
+@media (min-width: 768px) {
+  .carta-posicion {
+    left: auto;
+    right: 1rem;
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+    flex-direction: column;
+    padding: 0.8rem 0.45rem;
+  }
+  .carta-punto.is-on { width: 7px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carta *, .carta *::before, .carta *::after { transition: none !important; } /* !important documentado: anula también los retardos del abanico */
+  .carta--lista:not(.carta--rejilla) .carta-figura { opacity: 1; transform: none; }
+}
 
 /* ===== 9. SOBRE SOFI ===== */
 .sobre-sofi { background: var(--color-lavender-100) var(--pattern-floral); }
@@ -488,13 +712,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ===== 11. GALERÍA ===== */
 .galeria { background: var(--color-surface); }
-.galeria__handle { color: var(--color-terracotta-deep); text-decoration-thickness: 1.5px; }
-.insta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.insta-grid__link { display: block; overflow: hidden; }
-.insta-grid__link .ph { transition: transform 0.5s var(--ease); }
-.insta-grid__link:hover .ph { transform: scale(1.06); }
+.galeria__handle { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-size: min(1em, 7.2vw); color: var(--color-terracotta-deep); text-decoration-thickness: 1.5px; }
+/* Medidas de .insta en allpaessence: contenedor 1400px, celdas 1:1, hueco 10px, 2 por fila y 4 desde 768px.
+   Flex para que la última fila incompleta quede centrada. */
+.galeria > .container { max-width: 1400px; padding-inline: clamp(20px, 4vw, 48px); }
+.insta-grid { --insta-gap: 10px; --insta-cols: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--insta-gap); }
+.insta-grid__item { width: calc((100% - (var(--insta-cols) - 1) * var(--insta-gap)) / var(--insta-cols)); }
+.insta-grid__link { display: block; overflow: hidden; border: 1px solid var(--color-line); }
+.insta-grid__link img { transition: transform 0.5s var(--ease); }
+.insta-grid__link:hover img { transform: scale(1.06); }
 
-@media (min-width: 768px) { .insta-grid { gap: var(--space-xs); } .insta-grid__link { border-radius: var(--radius-sm); } }
+@media (min-width: 768px) { .insta-grid { --insta-cols: 4; } .insta-grid__link { border-radius: var(--radius-sm); } }
 
 /* ===== 12. PERSONALIZADOS ===== */
 .personalizados { background: var(--color-cream-deep) var(--pattern-scales); }
@@ -544,6 +772,99 @@ textarea.field__input { resize: vertical; min-height: 7rem; }
 @media (min-width: 768px) {
   .personalizados__grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
   .form-card { padding: var(--space-lg); }
+}
+
+/* ===== 13. CATÁLOGO (CS-C6) =====
+   catalogo.html. Estructura del catálogo de AP Beauty, identidad propia.
+   Fichas a sangre; en pares: foto a la derecha y fondo lavanda. */
+.catalog-head {
+  padding: var(--space-lg) max(var(--gutter), calc(50% - 35rem));
+  text-align: center;
+  background:
+    radial-gradient(55% 60% at 90% 0%, var(--color-lavender-100) 0%, transparent 70%),
+    radial-gradient(45% 50% at 0% 100%, var(--color-terracotta-soft) 0%, transparent 70%),
+    var(--color-cream);
+}
+.catalog-head__title { font-family: var(--font-script); font-weight: 700; font-size: var(--text-2xl); line-height: 1.1; color: var(--color-violet-ink); }
+.catalog-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-top: var(--space-md); }
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 1rem;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.cat-pill:hover { border-color: var(--color-violet-ink); }
+.cat-pill.is-active { color: var(--color-surface); background: var(--color-violet-ink); border-color: var(--color-violet-ink); }
+
+.catalog-list { display: flex; flex-direction: column; }
+.cat-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-lg) var(--gutter);
+  scroll-margin-top: var(--header-h);
+  background: var(--color-cream);
+}
+.cat-item[hidden] { display: none; }
+/* "of ..." cuenta solo las fichas visibles: la alternancia aguanta el filtro */
+.cat-item:nth-child(even of .cat-item:not([hidden])) { background: var(--color-lavender-100) var(--pattern-floral); }
+
+.cat-item__media { width: 100%; max-width: 30rem; margin-inline: auto; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.cat-item__media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.cat-item__content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cat-item__name { font-family: var(--font-script); font-weight: 700; font-size: var(--text-xl); line-height: 1.15; color: var(--color-violet-ink); }
+.cat-item__desc { max-width: 42ch; margin-top: var(--space-sm); color: var(--color-text); }
+.cat-item__price { margin-block: var(--space-sm) var(--space-md); font-size: var(--text-lg); color: var(--color-terracotta-deep); }
+
+/* Variantes: selector de miniaturas dentro de la ficha */
+.variant-picker { width: 100%; margin-top: var(--space-sm); }
+.variant-picker__label { margin-bottom: var(--space-xs); font-size: var(--text-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-soft); }
+.variant-swatches { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 6.5rem); justify-content: center; gap: var(--space-xs); }
+.variant-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.35rem 0.35rem 0.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.variant-swatch:hover { transform: translateY(-2px); border-color: var(--color-violet); }
+.variant-swatch.is-active { border-color: var(--color-violet-ink); box-shadow: var(--shadow-sm); }
+.variant-swatch__thumb { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
+.variant-swatch__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.variant-swatch__name { font-size: var(--text-xs); line-height: 1.25; overflow-wrap: anywhere; color: var(--color-text-soft); }
+.variant-swatch.is-active .variant-swatch__name { color: var(--color-text); }
+.variant-panels { width: 100%; }
+.variant-panel .cat-item__desc { margin-inline: auto; }
+.variant-panel[hidden] { display: none; }
+
+.catalog-footer { padding: var(--space-lg) var(--gutter); text-align: center; }
+.catalog-footer:has(.catalog-vertodo[hidden]) { display: none; }
+.catalog-vertodo { display: inline-block; padding-block: 0.6rem 0.2rem; color: var(--color-terracotta-deep); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.catalog-vertodo[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .cat-item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    padding: var(--space-xl) max(var(--gutter), calc(50% - 35rem));
+  }
+  .cat-item__content { align-items: flex-start; text-align: left; }
+  .variant-swatches { justify-content: start; }
+  .variant-panel .cat-item__desc { margin-inline: 0; }
+  .cat-item:nth-child(even of .cat-item:not([hidden])) .cat-item__media { order: 2; }
 }
 
 /* ===== 14. FOOTER ===== */
@@ -617,6 +938,9 @@ textarea.field__input { resize: vertical; min-height: 7rem; }
 .ph--step::after { width: 30%; }
 .ph--square { aspect-ratio: 1 / 1; }
 .ph--square::after { width: 36%; }
+/* Fotos reales: mismas formas que el placeholder, sin salirse de su columna */
+img.ph--portrait, img.ph--square { width: 100%; height: auto; object-fit: cover; }
+img.ph--portrait { max-width: min(100%, 26rem); }
 
 .ph[data-ph="ovillo"]      { --ph-a: #F0D9C2; --ph-b: #E9EAFF; --ph-ball: var(--color-terracotta); }
 .ph[data-ph="amigurumi"]   { --ph-a: #E9EAFF; --ph-b: #CFD0F2; --ph-ball: var(--color-violet); }
@@ -645,4 +969,15 @@ textarea.field__input { resize: vertical; min-height: 7rem; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } /* !important documentado: anula toda animación para accesibilidad */
   .js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+}
+
+/* ===== 19. ESTAMPADO FLORAL DEL HOME =====
+   assets/patron-flores.svg: baldosa con las siluetas de assets/elements-svg/. Cada sección conserva su color. */
+body[data-page="home"] :is(.carta, .sobre-sofi, .galeria, .personalizados) {
+  background-image: url("assets/patron-flores.svg");
+  background-repeat: repeat;
+  background-size: 520px auto;
+}
+@media (min-width: 768px) {
+  body[data-page="home"] :is(.carta, .sobre-sofi, .galeria, .personalizados) { background-size: 760px auto; }
 }

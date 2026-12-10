@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Dancing+Script:wght@600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261017b">
+  <link rel="stylesheet" href="style.css?v=20261210d">
   <!-- ===== FIN bloque CSS ===== -->
 </head>
 <body data-page="home">
@@ -41,6 +41,7 @@
       <nav class="nav-main" aria-label="Navegación principal">
         <ul class="nav-main__list">
           <li><a class="nav-main__link" href="#colecciones">Colecciones</a></li>
+          <li><a class="nav-main__link" href="catalogo.html">Catálogo</a></li>
           <li><a class="nav-main__link" href="#sobre-sofi">Sobre Sofi</a></li>
           <li><a class="nav-main__link" href="proceso.html">Proceso</a></li>
           <li><a class="nav-main__link" href="#galeria">Galería</a></li>
@@ -63,6 +64,7 @@
     <nav aria-label="Menú móvil">
       <ul class="menu-panel__list">
         <li><a class="menu-panel__link" href="#colecciones">Colecciones</a></li>
+        <li><a class="menu-panel__link" href="catalogo.html">Catálogo</a></li>
         <li><a class="menu-panel__link" href="#sobre-sofi">Sobre Sofi</a></li>
         <li><a class="menu-panel__link" href="proceso.html">Proceso artesanal</a></li>
         <li><a class="menu-panel__link" href="#galeria">Galería</a></li>
@@ -71,91 +73,109 @@
     </nav>
     <div class="menu-panel__contact">
       <a class="btn btn--primary" href="https://wa.me/34XXXXXXXXX" data-contact="whatsapp" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
-      <a class="menu-panel__social" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi</a>
+      <a class="menu-panel__social" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi_handmade</a>
     </div>
   </aside>
 
   <main id="main">
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="container hero__inner">
-        <div class="hero__content" data-reveal>
-          <p class="eyebrow">Hecho a mano · Pieza a pieza</p>
-          <h1 class="hero__title" id="hero-titulo">
-            <span class="hero__brand">
-              <span class="logo__crochet">Crochet</span><span class="logo__by">by</span><span class="logo__sofi">sofi</span>
-            </span>
-            <span class="hero__tagline">Tejidos Artesanales Con Amor</span>
-          </h1>
-          <p class="hero__lead">Amigurumis, mantitas y pequeños detalles tejidos con ovillos suaves y mucha paciencia.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#colecciones">Ver colecciones</a>
-            <a class="btn btn--ghost" href="#personalizados">Pedir a medida</a>
+    <!-- ===== CARTA SELLADA ===== -->
+    <!-- Contrato CSS/JS: web/negocios/crochetbysofi/BRIEFING_CARTA_SELLADA.md §5. Sin .carta--lista se ve la rejilla. -->
+    <div class="carta" id="inicio">
+
+      <div class="carta-controles">
+        <button type="button" class="carta-btn" id="carta-repetir">Repetir intro</button>
+        <button type="button" class="carta-btn" id="carta-todos" aria-pressed="false">Ver todos</button>
+      </div>
+
+      <section class="carta-intro" aria-labelledby="carta-titulo">
+        <h1 class="carta-titulo" id="carta-titulo">
+          <span class="carta-titulo__marca">Crochet by Sofi</span>
+          <span class="carta-titulo__lema">Tejidos Artesanales Con Amor</span>
+        </h1>
+
+        <div class="carta-sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
+          <div class="carta-dorso"></div>
+          <div class="carta-polaroid" data-carta-i="0"><img src="assets/carta/monederos.webp" alt="" width="736" height="981" decoding="async"></div>
+          <div class="carta-polaroid" data-carta-i="1"><img src="assets/carta/scrunchies.webp" alt="" width="736" height="981" decoding="async"></div>
+          <div class="carta-polaroid" data-carta-i="2"><img src="assets/carta/marcapaginas.webp" alt="" width="736" height="981" decoding="async"></div>
+          <div class="carta-polaroid" data-carta-i="3"><img src="assets/carta/patrones.webp" alt="" width="338" height="450" decoding="async"></div>
+          <div class="carta-frente"><svg viewBox="0 0 832 552" aria-hidden="true" focusable="false"><polygon points="0,0 416,300 0,552" fill="#e4d6b8"/><polygon points="832,0 416,300 832,552" fill="#e4d6b8"/><polygon points="0,552 416,250 832,552" fill="#f1e3c8"/><path d="M0,552L416,250L832,552M0,0L416,300L832,0" fill="none" stroke="#d3c19c" stroke-width="4"/></svg></div>
+          <div class="carta-solapa">
+            <svg viewBox="0 0 832 340" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="0,0 832,0 452,326 416,340 380,326" fill="#f0e3c8"/><path d="M0,0L380,326L416,340L452,326L832,0" fill="none" stroke="#cdbb96" stroke-width="6"/></svg>
+            <div class="carta-lacre carta-lacre--arriba"><svg viewBox="-66 -66 132 132" aria-hidden="true" focusable="false"><path d="M-52,-8C-58,-34 -38,-50 -18,-48C-4,-60 20,-58 28,-48C50,-48 62,-28 54,-10C66,10 54,36 36,38C28,56 4,58 -10,50C-34,58 -54,38 -48,22C-62,12 -58,0 -52,-8Z" fill="#6f6aa8"/><circle r="38" fill="none" stroke="#a9a8d8" stroke-width="3"/><circle r="31" fill="#625d98"/><text y="19" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#d9d8f2">S</text></svg></div>
           </div>
+          <div class="carta-lacre carta-lacre--abajo"><svg viewBox="-66 -66 132 132" aria-hidden="true" focusable="false"><path d="M-52,-8C-58,-34 -38,-50 -18,-48C-4,-60 20,-58 28,-48C50,-48 62,-28 54,-10C66,10 54,36 36,38C28,56 4,58 -10,50C-34,58 -54,38 -48,22C-62,12 -58,0 -52,-8Z" fill="#6f6aa8"/><circle r="38" fill="none" stroke="#a9a8d8" stroke-width="3"/><circle r="31" fill="#625d98"/><text y="19" text-anchor="middle" font-family="Georgia,serif" font-size="54" fill="#d9d8f2">S</text></svg></div>
         </div>
-        <figure class="ph ph--hero" data-ph="ovillo" role="img" aria-label="Ovillos de lana lavanda y terracota junto a agujas de madera sobre un fondo crema (imagen de ejemplo)" data-reveal></figure>
-      </div>
-    </section>
 
-    <!-- ===== COLECCIONES ===== -->
-    <section class="section colecciones" id="colecciones" aria-labelledby="colecciones-titulo">
-      <div class="container">
-        <header class="section__head" data-reveal>
-          <p class="eyebrow">Colecciones</p>
-          <h2 class="section__title" id="colecciones-titulo">Tejido con cariño, listo para regalar</h2>
-        </header>
+        <p class="carta-pista" aria-live="polite">Toca el sello o desliza para abrir</p>
+      </section>
 
-        <ul class="product-grid">
-          <li class="product-card" data-reveal>
-            <a class="product-card__link" href="#personalizados" aria-label="Amigurumis, desde 18 euros — consultar disponibilidad">
-              <figure class="ph ph--card" data-ph="amigurumi" role="img" aria-label="Amigurumi tejido a mano en tonos lavanda (imagen de ejemplo)"></figure>
-              <div class="product-card__body">
-                <h3 class="product-card__title">Amigurumis</h3>
-                <p class="product-card__desc">Pequeños compañeros de lana.</p>
-                <p class="product-card__price">Desde <span class="price">18&nbsp;€</span></p>
-              </div>
-            </a>
-          </li>
-          <li class="product-card" data-reveal>
-            <a class="product-card__link" href="#personalizados" aria-label="Bebé, desde 22 euros — consultar disponibilidad">
-              <figure class="ph ph--card" data-ph="bebe" role="img" aria-label="Manta y gorrito de bebé en crochet color crema (imagen de ejemplo)"></figure>
-              <div class="product-card__body">
-                <h3 class="product-card__title">Bebé</h3>
-                <p class="product-card__desc">Mantitas, gorritos y patucos.</p>
-                <p class="product-card__price">Desde <span class="price">22&nbsp;€</span></p>
-              </div>
-            </a>
-          </li>
-          <li class="product-card" data-reveal>
-            <a class="product-card__link" href="#personalizados" aria-label="Accesorios, desde 12 euros — consultar disponibilidad">
-              <figure class="ph ph--card" data-ph="accesorios" role="img" aria-label="Bolso y diadema de crochet en tonos terracota (imagen de ejemplo)"></figure>
-              <div class="product-card__body">
-                <h3 class="product-card__title">Accesorios</h3>
-                <p class="product-card__desc">Bolsos, diademas y llaveros.</p>
-                <p class="product-card__price">Desde <span class="price">12&nbsp;€</span></p>
-              </div>
-            </a>
-          </li>
-          <li class="product-card" data-reveal>
-            <a class="product-card__link" href="#personalizados" aria-label="Hogar, desde 15 euros — consultar disponibilidad">
-              <figure class="ph ph--card" data-ph="hogar" role="img" aria-label="Posavasos y funda de maceta tejidos junto a una maceta de terracota (imagen de ejemplo)"></figure>
-              <div class="product-card__body">
-                <h3 class="product-card__title">Hogar</h3>
-                <p class="product-card__desc">Posavasos, fundas y cestas.</p>
-                <p class="product-card__price">Desde <span class="price">15&nbsp;€</span></p>
-              </div>
-            </a>
-          </li>
-        </ul>
-        <p class="section__note" data-reveal>Piezas únicas, hechas por encargo o en pequeñas tiradas. Precios orientativos.</p>
+      <section class="carta-categorias" id="colecciones" aria-labelledby="colecciones-titulo">
+        <h2 class="carta-sr" id="colecciones-titulo">Colecciones</h2>
+        <article class="carta-slide" data-carta-i="0">
+          <a class="carta-enlace" href="catalogo.html?cat=monederos">
+            <figure class="carta-figura">
+              <img class="carta-foto" src="assets/carta/monederos.webp" alt="Dos monederos de crochet, verde y marrón, con solapa ondulada y botón de madera" width="736" height="981" loading="lazy" decoding="async">
+              <figcaption class="carta-texto">
+                <h3 class="carta-nombre">Monederos</h3>
+                <p class="carta-desc">Solapa ondulada y botón de madera.</p>
+                <span class="carta-ir">Ver monederos <span aria-hidden="true">&rarr;</span></span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="carta-slide" data-carta-i="1">
+          <a class="carta-enlace" href="catalogo.html?cat=accesorios#scrunchies">
+            <figure class="carta-figura">
+              <img class="carta-foto" src="assets/carta/scrunchies.webp" alt="Montón de scrunchies de crochet con volantes en azul, amarillo, rosa y blanco" width="736" height="981" loading="lazy" decoding="async">
+              <figcaption class="carta-texto">
+                <h3 class="carta-nombre">Scrunchies</h3>
+                <p class="carta-desc">Volantes en dos colores.</p>
+                <span class="carta-ir">Ver scrunchies <span aria-hidden="true">&rarr;</span></span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="carta-slide" data-carta-i="2">
+          <a class="carta-enlace" href="catalogo.html?cat=marcapaginas">
+            <figure class="carta-figura">
+              <img class="carta-foto" src="assets/carta/marcapaginas.webp" alt="Marcapáginas de crochet con forma de flores, corazones y gatitos sobre sus tarjetas" width="736" height="981" loading="lazy" decoding="async">
+              <figcaption class="carta-texto">
+                <h3 class="carta-nombre">Marcapáginas</h3>
+                <p class="carta-desc">Flores, corazones y gatitos para tu libro.</p>
+                <span class="carta-ir">Ver marcapáginas <span aria-hidden="true">&rarr;</span></span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+        <article class="carta-slide" data-carta-i="3">
+          <a class="carta-enlace" href="catalogo.html?cat=patrones">
+            <figure class="carta-figura">
+              <img class="carta-foto" src="assets/carta/patrones.webp" alt="Tres marcapáginas de crochet con forma de perro salchicha junto a un libro" width="338" height="450" loading="lazy" decoding="async">
+              <figcaption class="carta-texto">
+                <h3 class="carta-nombre">Patrones</h3>
+                <p class="carta-desc">Como el marcapáginas de perrito, para tejerlo tú.</p>
+                <span class="carta-ir">Ver patrones <span aria-hidden="true">&rarr;</span></span>
+              </figcaption>
+            </figure>
+          </a>
+        </article>
+      </section>
+
+      <div class="carta-posicion">
+        <span class="carta-n" aria-live="polite">1 de 4</span>
+        <i class="carta-punto is-on" aria-hidden="true"></i>
+        <i class="carta-punto" aria-hidden="true"></i>
+        <i class="carta-punto" aria-hidden="true"></i>
+        <i class="carta-punto" aria-hidden="true"></i>
       </div>
-    </section>
+    </div>
 
     <!-- ===== SOBRE SOFI ===== -->
     <section class="section sobre-sofi" id="sobre-sofi" aria-labelledby="sobre-titulo">
       <div class="container sobre-sofi__grid">
-        <figure class="ph ph--portrait" data-ph="sofi" role="img" aria-label="Sofi tejiendo con luz natural junto a una ventana (imagen de ejemplo)" data-reveal></figure>
+        <img class="ph--portrait" src="assets/sobre-sofi/ramo.webp" alt="Mano sosteniendo un ramo de rosas de crochet en lila, rosa, azul y amarillo" width="736" loading="lazy" decoding="async" data-reveal>
         <div class="sobre-sofi__content" data-reveal>
           <p class="eyebrow">Sobre Sofi</p>
           <h2 class="section__title" id="sobre-titulo">Hola, soy Sofi</h2>
@@ -171,19 +191,19 @@
       <div class="container">
         <header class="section__head" data-reveal>
           <p class="eyebrow">Instagram</p>
-          <h2 class="section__title" id="galeria-titulo">Síguenos en <a class="galeria__handle" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi</a></h2>
+          <h2 class="section__title" id="galeria-titulo">Síguenos en <a class="galeria__handle" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi_handmade</a></h2>
         </header>
 
         <ul class="insta-grid">
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 1 en Instagram"><figure class="ph ph--square" data-ph="galeria-1" role="img" aria-label="Amigurumi sobre fondo lavanda (imagen de ejemplo)"></figure></a></li>
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 2 en Instagram"><figure class="ph ph--square" data-ph="galeria-2" role="img" aria-label="Detalle de punto en terracota (imagen de ejemplo)"></figure></a></li>
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 3 en Instagram"><figure class="ph ph--square" data-ph="galeria-3" role="img" aria-label="Manta de bebé doblada (imagen de ejemplo)"></figure></a></li>
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 4 en Instagram"><figure class="ph ph--square" data-ph="galeria-4" role="img" aria-label="Ovillos y agujas de madera (imagen de ejemplo)"></figure></a></li>
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 5 en Instagram"><figure class="ph ph--square" data-ph="galeria-5" role="img" aria-label="Bolso de crochet junto a lavanda seca (imagen de ejemplo)"></figure></a></li>
-          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 6 en Instagram"><figure class="ph ph--square" data-ph="galeria-6" role="img" aria-label="Funda de maceta de terracota tejida (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Chaleco de crochet azul con cuello redondo y botón"><img class="ph--square" src="assets/galeria/1.webp" alt="Chaleco de crochet azul con cuello redondo y botón" width="800" loading="lazy" decoding="async"></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Pendientes, anillo y collar con flores de crochet azules y perlas"><img class="ph--square" src="assets/galeria/2.webp" alt="Pendientes, anillo y collar con flores de crochet azules y perlas" width="800" loading="lazy" decoding="async"></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Pañuelo de crochet gris con borde rosa anudado sobre un abrigo"><img class="ph--square" src="assets/galeria/3.webp" alt="Pañuelo de crochet gris con borde rosa anudado sobre un abrigo" width="800" loading="lazy" decoding="async"></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Mitones de crochet verdes con borde blanco"><img class="ph--square" src="assets/galeria/4.webp" alt="Mitones de crochet verdes con borde blanco" width="800" loading="lazy" decoding="async"></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Diademas de flores de crochet en amarillo, lila, rosa y azul"><img class="ph--square" src="assets/galeria/5.webp" alt="Diademas de flores de crochet en amarillo, lila, rosa y azul" width="800" loading="lazy" decoding="async"></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram: Pañuelo de cabeza de crochet marrón con borde beige"><img class="ph--square" src="assets/galeria/6.webp" alt="Pañuelo de cabeza de crochet marrón con borde beige" width="800" loading="lazy" decoding="async"></a></li>
         </ul>
 
-        <p class="section__cta" data-reveal><a class="btn btn--ghost" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a></p>
+        <p class="section__cta" data-reveal><a class="btn btn--ghost" href="https://instagram.com/crochetbysofi_handmade" data-contact="instagram" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a></p>
       </div>
     </section>
 
@@ -212,10 +232,10 @@
             <label class="field__label" for="pers-tipo">¿Qué te gustaría?</label>
             <select class="field__input" id="pers-tipo" name="tipo" required>
               <option value="">Elige una opción</option>
-              <option value="Amigurumi">Amigurumi</option>
-              <option value="Bebé">Bebé</option>
-              <option value="Accesorio">Accesorio</option>
-              <option value="Hogar">Hogar</option>
+              <option value="Monedero">Monedero</option>
+              <option value="Scrunchie">Scrunchie</option>
+              <option value="Marcapáginas">Marcapáginas</option>
+              <option value="Patrón">Patrón</option>
               <option value="Otra idea">Otra idea</option>
             </select>
             <p class="field__error" data-error-for="tipo" hidden>Elige una opción.</p>
@@ -242,6 +262,7 @@
       <nav aria-label="Pie de página">
         <ul class="site-footer__links">
           <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
           <li><a href="#sobre-sofi">Sobre Sofi</a></li>
           <li><a href="#personalizados">Pedidos a medida</a></li>
         </ul>
@@ -255,7 +276,7 @@
   </a>
 
   <!-- ===== DOMINIO JS ===== -->
-  <script type="module" src="main.js"></script>
+  <script type="module" src="main.js?v=20261210c"></script>
   <!-- ===== FIN bloque JS ===== -->
 </body>
 </html>
