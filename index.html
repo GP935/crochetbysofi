@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crochetbysofi — Tejidos Artesanales Con Amor</title>
+
+  <!-- ===== DOMINIO SEO ===== -->
+  <!-- meta description, canonical, OG, Twitter Card, JSON-LD (Organization) — agente SEO. Front no toca este bloque. -->
+  <!-- ===== FIN bloque SEO ===== -->
+
+  <!-- ===== DOMINIO CSS ===== -->
+  <!-- Tipografías (script caligráfico para logo/títulos + serif tipo Alice para texto) y hoja de estilos: las elige y enlaza css. Ver web/negocios/crochetbysofi.txt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alice&family=Dancing+Script:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261017b">
+  <!-- ===== FIN bloque CSS ===== -->
+</head>
+<body data-page="home">
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Contrato JS: #site-header (.is-scrolled) · #btn-menu · #menu-panel · #menu-backdrop · #btn-menu-close (aria-expanded + hidden) -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+
+      <button type="button" class="menu-toggle" id="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel">
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <a class="logo" href="#inicio" aria-label="Crochetbysofi — inicio">
+        <span class="logo__crochet">Crochet</span><span class="logo__by">by</span><span class="logo__sofi">sofi</span>
+        <svg class="logo__thread" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
+          <path class="logo__thread-path" pathLength="1" d="M2 16 C 20 22, 34 4, 46 12 C 56 19, 44 24, 40 17 C 36 9, 60 6, 78 14 C 92 20, 104 12, 118 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </a>
+
+      <nav class="nav-main" aria-label="Navegación principal">
+        <ul class="nav-main__list">
+          <li><a class="nav-main__link" href="#colecciones">Colecciones</a></li>
+          <li><a class="nav-main__link" href="#sobre-sofi">Sobre Sofi</a></li>
+          <li><a class="nav-main__link" href="proceso.html">Proceso</a></li>
+          <li><a class="nav-main__link" href="#galeria">Galería</a></li>
+          <li><a class="nav-main__link" href="#personalizados">A medida</a></li>
+        </ul>
+      </nav>
+
+      <a class="header-cta" href="https://wa.me/34XXXXXXXXX" data-contact="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.4.6.6-2.3-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-2.6 3.6c-.2 0-.4 0-.6.3-.2.3-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.7 2.3.6 2.7.5.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.4-.2-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.9-.4-1.7-1-2.4-2-.2-.3 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3Z"/></svg>
+        <span class="header-cta__text">WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <aside class="menu-panel" id="menu-panel" aria-label="Menú" hidden>
+    <button type="button" class="menu-panel__close" id="btn-menu-close" aria-label="Cerrar menú">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <nav aria-label="Menú móvil">
+      <ul class="menu-panel__list">
+        <li><a class="menu-panel__link" href="#colecciones">Colecciones</a></li>
+        <li><a class="menu-panel__link" href="#sobre-sofi">Sobre Sofi</a></li>
+        <li><a class="menu-panel__link" href="proceso.html">Proceso artesanal</a></li>
+        <li><a class="menu-panel__link" href="#galeria">Galería</a></li>
+        <li><a class="menu-panel__link" href="#personalizados">Pedidos a medida</a></li>
+      </ul>
+    </nav>
+    <div class="menu-panel__contact">
+      <a class="btn btn--primary" href="https://wa.me/34XXXXXXXXX" data-contact="whatsapp" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+      <a class="menu-panel__social" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi</a>
+    </div>
+  </aside>
+
+  <main id="main">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero__inner">
+        <div class="hero__content" data-reveal>
+          <p class="eyebrow">Hecho a mano · Pieza a pieza</p>
+          <h1 class="hero__title" id="hero-titulo">
+            <span class="hero__brand">
+              <span class="logo__crochet">Crochet</span><span class="logo__by">by</span><span class="logo__sofi">sofi</span>
+            </span>
+            <span class="hero__tagline">Tejidos Artesanales Con Amor</span>
+          </h1>
+          <p class="hero__lead">Amigurumis, mantitas y pequeños detalles tejidos con ovillos suaves y mucha paciencia.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#colecciones">Ver colecciones</a>
+            <a class="btn btn--ghost" href="#personalizados">Pedir a medida</a>
+          </div>
+        </div>
+        <figure class="ph ph--hero" data-ph="ovillo" role="img" aria-label="Ovillos de lana lavanda y terracota junto a agujas de madera sobre un fondo crema (imagen de ejemplo)" data-reveal></figure>
+      </div>
+    </section>
+
+    <!-- ===== COLECCIONES ===== -->
+    <section class="section colecciones" id="colecciones" aria-labelledby="colecciones-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Colecciones</p>
+          <h2 class="section__title" id="colecciones-titulo">Tejido con cariño, listo para regalar</h2>
+        </header>
+
+        <ul class="product-grid">
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="#personalizados" aria-label="Amigurumis, desde 18 euros — consultar disponibilidad">
+              <figure class="ph ph--card" data-ph="amigurumi" role="img" aria-label="Amigurumi tejido a mano en tonos lavanda (imagen de ejemplo)"></figure>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Amigurumis</h3>
+                <p class="product-card__desc">Pequeños compañeros de lana.</p>
+                <p class="product-card__price">Desde <span class="price">18&nbsp;€</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="#personalizados" aria-label="Bebé, desde 22 euros — consultar disponibilidad">
+              <figure class="ph ph--card" data-ph="bebe" role="img" aria-label="Manta y gorrito de bebé en crochet color crema (imagen de ejemplo)"></figure>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Bebé</h3>
+                <p class="product-card__desc">Mantitas, gorritos y patucos.</p>
+                <p class="product-card__price">Desde <span class="price">22&nbsp;€</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="#personalizados" aria-label="Accesorios, desde 12 euros — consultar disponibilidad">
+              <figure class="ph ph--card" data-ph="accesorios" role="img" aria-label="Bolso y diadema de crochet en tonos terracota (imagen de ejemplo)"></figure>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Accesorios</h3>
+                <p class="product-card__desc">Bolsos, diademas y llaveros.</p>
+                <p class="product-card__price">Desde <span class="price">12&nbsp;€</span></p>
+              </div>
+            </a>
+          </li>
+          <li class="product-card" data-reveal>
+            <a class="product-card__link" href="#personalizados" aria-label="Hogar, desde 15 euros — consultar disponibilidad">
+              <figure class="ph ph--card" data-ph="hogar" role="img" aria-label="Posavasos y funda de maceta tejidos junto a una maceta de terracota (imagen de ejemplo)"></figure>
+              <div class="product-card__body">
+                <h3 class="product-card__title">Hogar</h3>
+                <p class="product-card__desc">Posavasos, fundas y cestas.</p>
+                <p class="product-card__price">Desde <span class="price">15&nbsp;€</span></p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <p class="section__note" data-reveal>Piezas únicas, hechas por encargo o en pequeñas tiradas. Precios orientativos.</p>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE SOFI ===== -->
+    <section class="section sobre-sofi" id="sobre-sofi" aria-labelledby="sobre-titulo">
+      <div class="container sobre-sofi__grid">
+        <figure class="ph ph--portrait" data-ph="sofi" role="img" aria-label="Sofi tejiendo con luz natural junto a una ventana (imagen de ejemplo)" data-reveal></figure>
+        <div class="sobre-sofi__content" data-reveal>
+          <p class="eyebrow">Sobre Sofi</p>
+          <h2 class="section__title" id="sobre-titulo">Hola, soy Sofi</h2>
+          <p>Teje es mi forma de cuidar. Cada pieza nace de un ovillo, una aguja de madera y el tiempo que hace falta para que quede bien.</p>
+          <p>No hay prisas ni producción en serie: solo puntos hechos con calma para que lo que llegue a tus manos se sienta como un abrazo.</p>
+          <a class="link-arrow" href="proceso.html">Así lo hago</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALERÍA ESTILO INSTAGRAM ===== -->
+    <section class="section galeria" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <p class="eyebrow">Instagram</p>
+          <h2 class="section__title" id="galeria-titulo">Síguenos en <a class="galeria__handle" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">@crochetbysofi</a></h2>
+        </header>
+
+        <ul class="insta-grid">
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 1 en Instagram"><figure class="ph ph--square" data-ph="galeria-1" role="img" aria-label="Amigurumi sobre fondo lavanda (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 2 en Instagram"><figure class="ph ph--square" data-ph="galeria-2" role="img" aria-label="Detalle de punto en terracota (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 3 en Instagram"><figure class="ph ph--square" data-ph="galeria-3" role="img" aria-label="Manta de bebé doblada (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 4 en Instagram"><figure class="ph ph--square" data-ph="galeria-4" role="img" aria-label="Ovillos y agujas de madera (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 5 en Instagram"><figure class="ph ph--square" data-ph="galeria-5" role="img" aria-label="Bolso de crochet junto a lavanda seca (imagen de ejemplo)"></figure></a></li>
+          <li class="insta-grid__item" data-reveal><a class="insta-grid__link" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer" aria-label="Ver publicación 6 en Instagram"><figure class="ph ph--square" data-ph="galeria-6" role="img" aria-label="Funda de maceta de terracota tejida (imagen de ejemplo)"></figure></a></li>
+        </ul>
+
+        <p class="section__cta" data-reveal><a class="btn btn--ghost" href="https://instagram.com/crochetbysofi" data-contact="instagram" target="_blank" rel="noopener noreferrer">Ver más en Instagram</a></p>
+      </div>
+    </section>
+
+    <!-- ===== PEDIDOS PERSONALIZADOS ===== -->
+    <!-- Contrato JS: form#form-personalizado — js valida y abre WhatsApp con el texto (sin backend). Mensajes de error en [data-error-for="campo"]. -->
+    <section class="section personalizados" id="personalizados" aria-labelledby="personalizados-titulo">
+      <div class="container personalizados__grid">
+        <div class="personalizados__content" data-reveal>
+          <p class="eyebrow">Pedidos personalizados</p>
+          <h2 class="section__title" id="personalizados-titulo">Tu idea, tejida a medida</h2>
+          <p>Cuéntame qué imaginas: un muñeco, una manta, un regalo con nombre. Elegimos juntas colores, tamaño y detalles.</p>
+          <ul class="checklist">
+            <li>Colores y tamaños a tu gusto</li>
+            <li>Presupuesto sin compromiso</li>
+            <li>Plazo aproximado de 1 a 3 semanas</li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="form-personalizado" novalidate data-reveal>
+          <div class="field">
+            <label class="field__label" for="pers-nombre">Tu nombre</label>
+            <input class="field__input" type="text" id="pers-nombre" name="nombre" autocomplete="given-name" required>
+            <p class="field__error" data-error-for="nombre" hidden>Dime cómo te llamas.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="pers-tipo">¿Qué te gustaría?</label>
+            <select class="field__input" id="pers-tipo" name="tipo" required>
+              <option value="">Elige una opción</option>
+              <option value="Amigurumi">Amigurumi</option>
+              <option value="Bebé">Bebé</option>
+              <option value="Accesorio">Accesorio</option>
+              <option value="Hogar">Hogar</option>
+              <option value="Otra idea">Otra idea</option>
+            </select>
+            <p class="field__error" data-error-for="tipo" hidden>Elige una opción.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="pers-detalle">Cuéntame la idea</label>
+            <textarea class="field__input" id="pers-detalle" name="detalle" rows="4" required></textarea>
+            <p class="field__error" data-error-for="detalle" hidden>Escribe unas líneas sobre tu idea.</p>
+          </div>
+          <button type="submit" class="btn btn--primary">Enviar por WhatsApp</button>
+          <p class="form-card__micro">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="logo logo--footer" href="#inicio" aria-label="Crochetbysofi — volver al inicio">
+        <span class="logo__crochet">Crochet</span><span class="logo__by">by</span><span class="logo__sofi">sofi</span>
+      </a>
+      <p class="site-footer__tagline">Tejidos Artesanales Con Amor</p>
+      <nav aria-label="Pie de página">
+        <ul class="site-footer__links">
+          <li><a href="#colecciones">Colecciones</a></li>
+          <li><a href="#sobre-sofi">Sobre Sofi</a></li>
+          <li><a href="#personalizados">Pedidos a medida</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__legal">&copy; <span id="year">2026</span> Crochetbysofi. Hecho a mano con amor.</p>
+    </div>
+  </footer>
+
+  <a class="fab-whatsapp" href="https://wa.me/34XXXXXXXXX" data-contact="whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.4.6.6-2.3-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-2.6 3.6c-.2 0-.4 0-.6.3-.2.3-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.7 2.3.6 2.7.5.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.4-.2-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.9-.4-1.7-1-2.4-2-.2-.3 0-.4.1-.5l.4-.5c.1-.1.1-.3 0-.4l-.7-1.6c-.1-.3-.3-.3-.5-.3Z"/></svg>
+  </a>
+
+  <!-- ===== DOMINIO JS ===== -->
+  <script type="module" src="main.js"></script>
+  <!-- ===== FIN bloque JS ===== -->
+</body>
+</html>
