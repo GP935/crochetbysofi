@@ -981,3 +981,6 @@ body[data-page="home"] :is(.carta, .sobre-sofi, .galeria, .personalizados) {
 @media (min-width: 768px) {
   body[data-page="home"] :is(.carta, .sobre-sofi, .galeria, .personalizados) { background-size: 760px auto; }
 }
+
+/* ===== 20. PRECIOS DEL CATÁLOGO ===== */
+.cat-item__price .price { font-size: 1.5em; line-height: 1; }
